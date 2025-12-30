@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hospital Management | Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__header">
+        <div class="sidebar__logo-circle">H</div>
+        <div class="sidebar__brand">
+          <span class="sidebar__title">HealCare</span>
+          <span class="sidebar__subtitle">Admin Panel</span>
+        </div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="index.html" class="sidebar__link sidebar__link--active">
+          <span class="sidebar__icon">🏠</span>
+          <span class="sidebar__text">Dashboard</span>
+        </a>
+        <a href="patients.html" class="sidebar__link">
+          <span class="sidebar__icon">👨‍⚕️</span>
+          <span class="sidebar__text">Patients</span>
+        </a>
+        <a href="doctors.html" class="sidebar__link">
+          <span class="sidebar__icon">🩺</span>
+          <span class="sidebar__text">Doctors</span>
+        </a>
+        <a href="appointments.html" class="sidebar__link">
+          <span class="sidebar__icon">📅</span>
+          <span class="sidebar__text">Appointments</span>
+        </a>
+        <a href="billing.html" class="sidebar__link">
+          <span class="sidebar__icon">💳</span>
+          <span class="sidebar__text">Billing</span>
+        </a>
+      </nav>
+      <div class="sidebar__footer">
+        <button class="btn btn--ghost btn--icon" id="themeToggle">
+          <span class="btn__icon">🌙</span>
+          <span class="btn__label">Dark mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="icon-btn icon-btn--ghost topbar__menu" id="sidebarToggle">
+          ☰
+        </button>
+        <div class="topbar__left">
+          <h1 class="topbar__title">Dashboard</h1>
+          <p class="topbar__subtitle">Today’s overview</p>
+        </div>
+        <div class="topbar__right">
+          <div class="topbar__search">
+            <input type="search" placeholder="Search patients, doctors…" />
+          </div>
+          <button class="icon-btn">
+            🔔
+          </button>
+          <div class="topbar__user">
+            <div class="avatar avatar--sm">A</div>
+            <div class="topbar__user-info">
+              <span class="topbar__user-name">Admin</span>
+              <span class="topbar__user-role">Super Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="content">
+        <!-- KPI cards -->
+        <section class="section">
+          <div class="section__header">
+            <h2 class="section__title">Key metrics</h2>
+          </div>
+          <div class="grid grid--4">
+            <article class="card card--metric">
+              <div class="card__body">
+                <h3 class="card__label">Total Patients</h3>
+                <p class="card__value" id="metricPatients">326</p>
+                <p class="card__delta card__delta--up">+12 today</p>
+              </div>
+            </article>
+            <article class="card card--metric">
+              <div class="card__body">
+                <h3 class="card__label">Available Doctors</h3>
+                <p class="card__value" id="metricDoctors">48</p>
+                <p class="card__delta card__delta--neutral">On duty</p>
+              </div>
+            </article>
+            <article class="card card--metric">
+              <div class="card__body">
+                <h3 class="card__label">Appointments</h3>
+                <p class="card__value" id="metricAppointments">89</p>
+                <p class="card__delta card__delta--up">+7 vs yesterday</p>
+              </div>
+            </article>
+            <article class="card card--metric">
+              <div class="card__body">
+                <h3 class="card__label">Revenue (Today)</h3>
+                <p class="card__value" id="metricRevenue">₹78,500</p>
+                <p class="card__delta card__delta--up">+14%</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Recent activity and appointments -->
+        <section class="section section--split">
+          <div class="section__block">
+            <div class="section__header section__header--row">
+              <h2 class="section__title">Recent patients</h2>
+              <a href="patients.html" class="link">View all</a>
+            </div>
+            <div class="table table--compact">
+              <div class="table__head">
+                <span>Name</span>
+                <span>Doctor</span>
+                <span>Status</span>
+              </div>
+              <div class="table__row">
+                <span>No patients yet</span>
+                <span>--</span>
+                <span><span class="badge badge--neutral">--</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section__block">
+            <div class="section__header section__header--row">
+              <h2 class="section__title">Today’s appointments</h2>
+              <a href="appointments.html" class="link">Manage</a>
+            </div>
+            <ul class="list list--timeline">
+              <li class="list__item">
+                <span class="list__time">--:--</span>
+                <div class="list__content">
+                  <p class="list__title">No appointments</p>
+                  <p class="list__meta">No appointments scheduled yet</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+<script src="assets/js/notifications.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/validation.js"></script>
+<script src="assets/js/data/patients.js"></script>
+<script src="assets/js/data/doctors.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages/dashboard-page.js"></script>
+</body>
+</html>
+
